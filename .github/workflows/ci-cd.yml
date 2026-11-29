@@ -1,11 +1,11 @@
 name: CI/CD
 
-# CI runs on every pull request and every push to main.
+# CI runs on every pull request and on every push to main or a feature/fix branch.
 # CD (publish Docker images, GitHub Release) runs only after CI passes on main or on a v* tag.
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, "feature/**", "fix/**"]
     tags: ["v*"]
   workflow_dispatch:
 
