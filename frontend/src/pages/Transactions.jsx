@@ -10,6 +10,8 @@ export default function Transactions({ confirmFn = (msg) => window.confirm(msg) 
   const [items, setItems] = useState([]);
   const [editing, setEditing] = useState(null);
   const [error, setError] = useState('');
+  // Set while the "possible duplicate" warning is showing: { existing, decide }.
+  const [duplicate, setDuplicate] = useState(null);
 
   const load = useCallback(() => {
     setError('');
@@ -23,8 +25,21 @@ export default function Transactions({ confirmFn = (msg) => window.confirm(msg) 
     load();
   }, [load]);
 
+  // Shows the warning and resolves to true ("Add anyway") or false ("Cancel").
+  const askAboutDuplicate = (existing) =>
+    new Promise((resolve) => setDuplicate({ existing, decide: resolve }));
+
   const handleAdd = async (txn) => {
-    await api.createTransaction(txn);
+    try {
+      await api.createTransaction(txn);
+    } catch (e) {
+      if (e.status !== 409 || e.detail?.code !== 'possible_duplicate') throw e;
+      const addAnyway = await askAboutDuplicate(e.detail.existing);
+      setDuplicate(null);
+      // Throwing keeps the form filled in, so the user can correct it and resubmit.
+      if (!addAnyway) throw new Error('Transaction not added.');
+      await api.createTransaction(txn, { allowDuplicate: true });
+    }
     await load();
   };
 
@@ -68,6 +83,24 @@ export default function Transactions({ confirmFn = (msg) => window.confirm(msg) 
         <>
           <h2>Add transaction</h2>
           <TransactionForm onSubmit={handleAdd} />
+          {duplicate && (
+            <div role="alertdialog" aria-labelledby="dup-title" className="card">
+              <p id="dup-title">
+                <strong>This looks like a duplicate.</strong> You already have a{' '}
+                {capitalize(duplicate.existing.category)} transaction of{' '}
+                {formatMoney(duplicate.existing.amount)} on {duplicate.existing.date}
+                {duplicate.existing.description ? ` ("${duplicate.existing.description}")` : ''}.
+              </p>
+              <div className="row-actions">
+                <button type="button" onClick={() => duplicate.decide(true)}>
+                  Add anyway
+                </button>
+                <button type="button" className="secondary" onClick={() => duplicate.decide(false)}>
+                  Cancel
+                </button>
+              </div>
+            </div>
+          )}
         </>
       )}
 
