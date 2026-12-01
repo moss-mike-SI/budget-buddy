@@ -82,7 +82,7 @@ export default function Transactions({ confirmFn = (msg) => window.confirm(msg) 
       ) : (
         <>
           <h2>Add transaction</h2>
-          <TransactionForm onSubmit={handleAdd} />
+          <TransactionForm onSubmit={handleAdd} awaitingChoice={Boolean(duplicate)} />
           {duplicate && (
             <div role="alertdialog" aria-labelledby="dup-title" className="card">
               <p id="dup-title">
