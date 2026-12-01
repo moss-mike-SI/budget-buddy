@@ -12,6 +12,8 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
+    // A time zone behind UTC, so date bugs that only show up in the evening fail in CI too.
+    env: { TZ: 'America/New_York' },
     globals: true,
     setupFiles: './src/setupTests.js',
     reporters: ['default', 'junit'],

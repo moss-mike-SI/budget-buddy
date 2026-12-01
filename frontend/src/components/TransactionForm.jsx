@@ -1,14 +1,11 @@
 import { useState } from 'react';
-import { EXPENSE_CATEGORIES, capitalize, isValidAmount } from '../utils/money';
-
-const today = () => new Date().toISOString().slice(0, 10);
+import { EXPENSE_CATEGORIES, capitalize, isValidAmount, localDate } from '../utils/money';
 
 const EMPTY = {
   type: 'expense',
   category: 'food',
   amount: '',
   description: '',
-  date: today(),
 };
 
 // Used both to add (UC-004) and edit (UC-005) a transaction.
@@ -21,7 +18,7 @@ export default function TransactionForm({
   // the request isn't running, so don't show "Saving…".
   awaitingChoice = false,
 }) {
-  const [form, setForm] = useState(() => ({ ...EMPTY, ...initial }));
+  const [form, setForm] = useState(() => ({ ...EMPTY, date: localDate(), ...initial }));
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
 
