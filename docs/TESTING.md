@@ -14,9 +14,9 @@ CI runs the same commands on every pull request (see `.github/workflows/ci-cd.ym
 | Suite | Tool | Result |
 |---|---|---|
 | Backend static analysis | Ruff 0.8 (pycodestyle, pyflakes, isort, bugbear, pyupgrade, **bandit security**, simplify, naming) | 0 findings |
-| Backend tests | Pytest 8, PostgreSQL 16 | 58 passed, 97.8% line+branch coverage (gate: 85%) |
+| Backend tests | Pytest 8, PostgreSQL 16 | 64 passed, 98% line+branch coverage (gate: 85%) |
 | Frontend static analysis | ESLint 9 (recommended, react, react-hooks) | 0 errors, 0 warnings (`--max-warnings 0`) |
-| Frontend tests | Vitest 2 + Testing Library | 37 passed |
+| Frontend tests | Vitest 2 + Testing Library | 39 passed |
 
 ### Issues found by static analysis during development
 
@@ -36,6 +36,7 @@ Ruff and ESLint were part of the workflow from the start. Real findings they cau
 | F2, UC-002 Login | `POST /api/auth/login` | `test_auth.py::test_login_success_returns_token` |
 | F3 Reject invalid login | generic 401 message | `test_login_wrong_password_rejected`, `test_login_unknown_user_rejected`, AuthPage error test |
 | F4, UC-004 Add transaction | `POST /api/transactions` | `test_add_and_view_transaction`, `TransactionForm.test.jsx` |
+| UC-004 alt flow: duplicate warning | 409 `possible_duplicate` + `?allow_duplicate=true` | `test_duplicate_*` in `test_transactions.py`, duplicate-warning tests in `pages.test.jsx` |
 | F5 Transaction type | `type` = income/expense | `test_add_income_transaction`, `test_income_must_use_income_category` |
 | F6 View transactions | `GET /api/transactions` | `test_add_and_view_transaction`, `test_filter_by_month` |
 | F7, UC-005 Edit | `PUT /api/transactions/{id}` | `test_edit_transaction`, `test_invalid_edit_leaves_transaction_unchanged` |

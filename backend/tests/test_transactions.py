@@ -128,3 +128,38 @@ def test_users_cannot_see_or_modify_each_others_transactions(client, auth_header
         == 404
     )
     assert client.delete(f"/api/transactions/{created['id']}", headers=other).status_code == 404
+
+
+# ---- UC-004 alternative flow: possible duplicate warning ----
+
+
+def test_duplicate_is_flagged_with_existing_transaction(client, auth_headers):
+    first = create(client, auth_headers)
+    resp = client.post("/api/transactions", json=FOOD, headers=auth_headers)
+    assert resp.status_code == 409
+    detail = resp.json()["detail"]
+    assert detail["code"] == "possible_duplicate"
+    assert detail["existing"]["id"] == first["id"]
+    assert len(client.get("/api/transactions", headers=auth_headers).json()) == 1
+
+
+def test_duplicate_can_be_added_anyway(client, auth_headers):
+    create(client, auth_headers)
+    resp = client.post("/api/transactions?allow_duplicate=true", json=FOOD, headers=auth_headers)
+    assert resp.status_code == 201
+    assert len(client.get("/api/transactions", headers=auth_headers).json()) == 2
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [{"date": "2026-11-06"}, {"amount": "23.46"}, {"category": "entertainment"}],
+)
+def test_different_date_amount_or_category_is_not_a_duplicate(client, auth_headers, overrides):
+    create(client, auth_headers)
+    create(client, auth_headers, **overrides)
+
+
+def test_other_users_transaction_is_not_a_duplicate(client, auth_headers):
+    create(client, auth_headers)
+    other = register_and_login(client, email="other@example.com")
+    create(client, other)

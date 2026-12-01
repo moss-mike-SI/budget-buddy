@@ -132,4 +132,52 @@ describe('Transactions', () => {
     expect(screen.getByRole('heading', { name: 'Edit transaction' })).toBeInTheDocument();
     expect(screen.getByLabelText('Description')).toHaveValue('Pizza');
   });
+
+  describe('duplicate warning (UC-004 alternative flow)', () => {
+    const duplicateError = async () => {
+      const { ApiError } = await vi.importActual('../api');
+      return new ApiError('A transaction with the same date, amount and category already exists.', 409, {
+        code: 'possible_duplicate',
+        existing: txn,
+      });
+    };
+
+    const submitSameTransaction = async (user) => {
+      await user.type(screen.getByLabelText('Amount ($)'), '12.00');
+      await user.type(screen.getByLabelText('Description'), 'Pizza');
+      await user.click(screen.getByRole('button', { name: 'Add' }));
+    };
+
+    it('shows the warning and saves with allowDuplicate after "Add anyway"', async () => {
+      api.listTransactions.mockResolvedValue([txn]);
+      api.createTransaction.mockRejectedValueOnce(await duplicateError()).mockResolvedValueOnce({});
+      renderWithProviders(<Transactions />);
+      const user = userEvent.setup();
+      await screen.findByText('Pizza');
+      await submitSameTransaction(user);
+
+      expect(await screen.findByRole('alertdialog')).toHaveTextContent('This looks like a duplicate.');
+      // The form isn't saving while it waits for the user's choice.
+      expect(screen.getByRole('button', { name: 'Add' })).toBeInTheDocument();
+
+      await user.click(screen.getByRole('button', { name: 'Add anyway' }));
+      await waitFor(() => expect(api.createTransaction).toHaveBeenCalledTimes(2));
+      expect(api.createTransaction.mock.calls[1][1]).toEqual({ allowDuplicate: true });
+      await waitFor(() => expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument());
+    });
+
+    it('does not save when the user cancels', async () => {
+      api.listTransactions.mockResolvedValue([txn]);
+      api.createTransaction.mockRejectedValueOnce(await duplicateError());
+      renderWithProviders(<Transactions />);
+      const user = userEvent.setup();
+      await screen.findByText('Pizza');
+      await submitSameTransaction(user);
+
+      await user.click(await screen.findByRole('button', { name: 'Cancel' }));
+      expect(await screen.findByText('Transaction not added.')).toBeInTheDocument();
+      expect(api.createTransaction).toHaveBeenCalledTimes(1);
+      expect(screen.getByLabelText('Amount ($)')).toHaveValue('12.00');
+    });
+  });
 });

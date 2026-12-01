@@ -12,7 +12,15 @@ const EMPTY = {
 };
 
 // Used both to add (UC-004) and edit (UC-005) a transaction.
-export default function TransactionForm({ initial, onSubmit, onCancel, submitLabel = 'Add' }) {
+export default function TransactionForm({
+  initial,
+  onSubmit,
+  onCancel,
+  submitLabel = 'Add',
+  // True while the parent is waiting on the user (e.g. the duplicate warning):
+  // the request isn't running, so don't show "Saving…".
+  awaitingChoice = false,
+}) {
   const [form, setForm] = useState(() => ({ ...EMPTY, ...initial }));
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
@@ -104,7 +112,7 @@ export default function TransactionForm({ initial, onSubmit, onCancel, submitLab
       )}
       <div className="actions span-2">
         <button type="submit" disabled={saving}>
-          {saving ? 'Saving…' : submitLabel}
+          {saving && !awaitingChoice ? 'Saving…' : submitLabel}
         </button>
         {onCancel && (
           <button type="button" className="secondary" onClick={onCancel}>
