@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { capitalize, currentMonth, formatMoney, isValidAmount, monthLabel, shiftMonth } from './money';
+import { capitalize, currentMonth, formatMoney, isValidAmount, localDate, monthLabel, shiftMonth } from './money';
 
 describe('formatMoney', () => {
   it('formats decimal strings as USD', () => {
@@ -34,5 +34,15 @@ describe('month helpers', () => {
   });
   it('capitalizes', () => {
     expect(capitalize('food')).toBe('Food');
+  });
+});
+
+describe('localDate', () => {
+  it('uses the local calendar day, not UTC', () => {
+    // 10:41 PM on Nov 30 local time; in UTC this can already be Dec 1.
+    expect(localDate(new Date(2026, 10, 30, 22, 41))).toBe('2026-11-30');
+  });
+  it('pads month and day', () => {
+    expect(localDate(new Date(2026, 0, 5))).toBe('2026-01-05');
   });
 });

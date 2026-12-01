@@ -72,4 +72,15 @@ describe('TransactionForm', () => {
     await userEvent.setup().click(screen.getByRole('button', { name: 'Cancel' }));
     expect(onCancel).toHaveBeenCalled();
   });
+
+  it('defaults the date to the local day in the evening (not tomorrow in UTC)', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 10, 30, 22, 41)); // Nov 30, 10:41 PM local
+    try {
+      render(<TransactionForm onSubmit={vi.fn()} />);
+      expect(screen.getByLabelText('Date')).toHaveValue('2026-11-30');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

@@ -23,6 +23,14 @@ export function isValidAmount(value) {
   return /^\d{1,10}(\.\d{1,2})?$/.test(s) && Number(s) > 0;
 }
 
+// YYYY-MM-DD in the user's local time zone. (toISOString() is UTC, which is
+// already "tomorrow" in the evening in the Americas.)
+export function localDate(today = new Date()) {
+  const m = String(today.getMonth() + 1).padStart(2, '0');
+  const d = String(today.getDate()).padStart(2, '0');
+  return `${today.getFullYear()}-${m}-${d}`;
+}
+
 export function currentMonth(today = new Date()) {
   const m = String(today.getMonth() + 1).padStart(2, '0');
   return `${today.getFullYear()}-${m}`;
