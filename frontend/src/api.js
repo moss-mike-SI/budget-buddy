@@ -21,9 +21,12 @@ export function setToken(token) {
 }
 
 export class ApiError extends Error {
-  constructor(message, status) {
+  constructor(message, status, detail) {
     super(message);
     this.status = status;
+    // The raw `detail` from the response, for errors that carry data
+    // (e.g. the possible-duplicate warning includes the existing transaction).
+    this.detail = detail;
   }
 }
 
@@ -31,6 +34,7 @@ export class ApiError extends Error {
 export function errorMessage(payload, fallback = 'Something went wrong. Please try again.') {
   const detail = payload?.detail;
   if (typeof detail === 'string') return detail;
+  if (typeof detail?.message === 'string') return detail.message;
   if (Array.isArray(detail) && detail.length > 0) {
     return detail
       .map((d) => {
@@ -63,7 +67,7 @@ export async function request(path, { method = 'GET', body, auth = true } = {}) 
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     if (res.status === 401 && auth) onUnauthorized();
-    throw new ApiError(errorMessage(data), res.status);
+    throw new ApiError(errorMessage(data), res.status, data?.detail);
   }
   return data;
 }
@@ -78,7 +82,14 @@ export const api = {
 
   listTransactions: (month) =>
     request(`/api/transactions${month ? `?month=${month}` : ''}`),
-  createTransaction: (txn) => request('/api/transactions', { method: 'POST', body: txn }),
+  // Throws ApiError with status 409 and detail.code === 'possible_duplicate' when a
+  // transaction with the same date, amount and category exists. Pass
+  // { allowDuplicate: true } to save it anyway.
+  createTransaction: (txn, { allowDuplicate = false } = {}) =>
+    request(`/api/transactions${allowDuplicate ? '?allow_duplicate=true' : ''}`, {
+      method: 'POST',
+      body: txn,
+    }),
   updateTransaction: (id, txn) => request(`/api/transactions/${id}`, { method: 'PUT', body: txn }),
   deleteTransaction: (id) => request(`/api/transactions/${id}`, { method: 'DELETE' }),
 
