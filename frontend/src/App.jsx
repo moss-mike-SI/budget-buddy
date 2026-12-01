@@ -27,7 +27,8 @@ export default function App() {
           path="/login"
           element={
             <GuestOnly>
-              <AuthPage mode="login" />
+              {/* key: switching pages starts a fresh form (no leftover email or error) */}
+              <AuthPage key="login" mode="login" />
             </GuestOnly>
           }
         />
@@ -35,7 +36,7 @@ export default function App() {
           path="/register"
           element={
             <GuestOnly>
-              <AuthPage mode="register" />
+              <AuthPage key="register" mode="register" />
             </GuestOnly>
           }
         />
