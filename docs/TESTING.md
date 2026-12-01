@@ -16,7 +16,7 @@ CI runs the same commands on every pull request (see `.github/workflows/ci-cd.ym
 | Backend static analysis | Ruff 0.8 (pycodestyle, pyflakes, isort, bugbear, pyupgrade, **bandit security**, simplify, naming) | 0 findings |
 | Backend tests | Pytest 8, PostgreSQL 16 | 68 passed, 96% line+branch coverage (gate: 85%) |
 | Frontend static analysis | ESLint 9 (recommended, react, react-hooks) | 0 errors, 0 warnings (`--max-warnings 0`) |
-| Frontend tests | Vitest 2 + Testing Library | 39 passed |
+| Frontend tests | Vitest 2 + Testing Library | 40 passed |
 
 ### Issues found by static analysis during development
 
