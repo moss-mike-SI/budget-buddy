@@ -9,35 +9,35 @@ $ npm run coverage
  RUN  v2.1.9 frontend
       Coverage enabled with v8
 
- ✓ src/pages/pages.test.jsx (8 tests) 754ms
- ✓ src/components/TransactionForm.test.jsx (5 tests) 376ms
+ ✓ src/pages/pages.test.jsx (10 tests) 996ms
+ ✓ src/components/TransactionForm.test.jsx (5 tests) 342ms
  ✓ src/api.test.js (7 tests) 7ms
- ✓ src/utils/money.test.js (17 tests) 10ms
+ ✓ src/utils/money.test.js (17 tests) 11ms
 
  Test Files  4 passed (4)
-      Tests  37 passed (37)
-   Start at  19:32:08
-   Duration  4.30s (transform 163ms, setup 397ms, collect 301ms, tests 1.15s, environment 1.30s, prepare 227ms)
+      Tests  39 passed (39)
+   Start at  20:13:11
+   Duration  5.52s (transform 184ms, setup 524ms, collect 413ms, tests 1.36s, environment 1.90s, prepare 267ms)
 
 JUNIT report written to frontend/test-results/junit.xml
  % Coverage report from v8
 -------------------|---------|----------|---------|---------|-------------------
 File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 -------------------|---------|----------|---------|---------|-------------------
-All files          |   70.75 |     81.2 |   61.53 |   70.75 |                   
- src               |   57.64 |    71.79 |      50 |   57.64 |                   
+All files          |   72.39 |    80.27 |   65.45 |   72.39 |                   
+ src               |   58.56 |    71.42 |      50 |   58.56 |                   
   App.jsx          |       0 |        0 |       0 |       0 | 1-70              
   AuthContext.jsx  |   68.42 |       75 |     100 |   68.42 | 11-12,19-23,33-38 
-  api.js           |    93.5 |    73.33 |   47.36 |    93.5 | 10-11,17,19-20    
- src/components    |   81.75 |       88 |   55.55 |   81.75 |                   
+  api.js           |    90.9 |    72.72 |   47.36 |    90.9 | ...17,19-20,89-91 
+ src/components    |   82.46 |    88.46 |   55.55 |   82.46 |                   
   MonthPicker.jsx  |     100 |      100 |      25 |     100 |                   
   NavBar.jsx       |       0 |        0 |       0 |       0 | 1-31              
-  ...ctionForm.jsx |    96.9 |     91.3 |     100 |    96.9 | 36-38             
- src/pages         |   69.54 |    83.33 |   66.66 |   69.54 |                   
+  ...ctionForm.jsx |   97.08 |    91.66 |     100 |   97.08 | 44-46             
+ src/pages         |   72.29 |    81.25 |   77.77 |   72.29 |                   
   AuthPage.jsx     |     100 |      100 |     100 |     100 |                   
   Budgets.jsx      |       0 |        0 |       0 |       0 | 1-111             
   Dashboard.jsx    |   95.78 |       75 |     100 |   95.78 | 33-35,88          
-  Transactions.jsx |   87.62 |    70.58 |      50 |   87.62 | ...35,45-46,75-77 
+  Transactions.jsx |   92.68 |    70.37 |   72.72 |   92.68 | ...,60-61,108-110 
  src/utils         |     100 |    86.66 |     100 |     100 |                   
   money.js         |     100 |    86.66 |     100 |     100 | 22,43             
 -------------------|---------|----------|---------|---------|-------------------

@@ -14,7 +14,7 @@ CI runs the same commands on every pull request (see `.github/workflows/ci-cd.ym
 | Suite | Tool | Result |
 |---|---|---|
 | Backend static analysis | Ruff 0.8 (pycodestyle, pyflakes, isort, bugbear, pyupgrade, **bandit security**, simplify, naming) | 0 findings |
-| Backend tests | Pytest 8, PostgreSQL 16 | 64 passed, 98% line+branch coverage (gate: 85%) |
+| Backend tests | Pytest 8, PostgreSQL 16 | 68 passed, 96% line+branch coverage (gate: 85%) |
 | Frontend static analysis | ESLint 9 (recommended, react, react-hooks) | 0 errors, 0 warnings (`--max-warnings 0`) |
 | Frontend tests | Vitest 2 + Testing Library | 39 passed |
 
@@ -46,7 +46,7 @@ Ruff and ESLint were part of the workflow from the start. Real findings they cau
 | F11 Over-budget alert | `services/budget.py` | `test_over_budget_alert`, system workflow, Dashboard alert test |
 | F12, UC-007, UC-008 Dashboard by month | `GET /api/dashboard?month=` | `test_budgets_dashboard.py`, `test_full_budgeting_workflow` |
 | UC-009 Compute totals | `summarize_month()` | `test_budget_service.py` |
-| F13 Persistence | SQLAlchemy models on PostgreSQL | all API tests in CI run on PostgreSQL |
+| F13 Persistence | SQLAlchemy models on PostgreSQL; `db/schema.sql`, `db/sample_data.sql` | all API tests in CI run on PostgreSQL; CI loads both SQL scripts; `test_seed.py` |
 | F14, UC-003 Logout / expiry | token revocation + expiry | `test_logout_revokes_token`, `test_expired_token_rejected` |
 | NF1 Hashed passwords | bcrypt | `test_password_is_hashed_not_plaintext` |
 | NF2 HTTPS | Render-managed TLS | deployment config (`render.yaml`) |

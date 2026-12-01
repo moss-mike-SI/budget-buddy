@@ -54,6 +54,15 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip, cache-dependency-path: backend/requirements-dev.txt }
       - run: pip install -r requirements-dev.txt
+      - name: Verify database scripts and sample data load into PostgreSQL
+        env:
+          PGPASSWORD: budget
+        run: |
+          psql -h localhost -U budget -d budget_test -c "CREATE DATABASE scripts_check"
+          psql -h localhost -U budget -d scripts_check -v ON_ERROR_STOP=1 -f db/schema.sql
+          psql -h localhost -U budget -d scripts_check -v ON_ERROR_STOP=1 -f db/sample_data.sql
+          test "$(psql -h localhost -U budget -d scripts_check -tAc 'SELECT count(*) FROM transactions')" = "36"
+          test "$(psql -h localhost -U budget -d scripts_check -tAc 'SELECT count(*) FROM budgets')" = "15"
       - name: Unit, API/integration and system tests
         run: >
           pytest --junitxml=test-results/junit.xml

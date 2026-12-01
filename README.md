@@ -19,7 +19,7 @@ Budget Buddy is a personal expense and budget tracking web app. Users create an 
 ## Repository layout
 
 ```
-backend/            FastAPI app (app/) and pytest suite (tests/)
+backend/            FastAPI app (app/), pytest suite (tests/), SQL schema + sample data (db/)
 frontend/           React app (src/), Vitest tests (*.test.js[x]), nginx config
 docs/               Scope changes, testing notes and captured test evidence
 .github/workflows/  CI/CD pipeline
@@ -66,6 +66,34 @@ npm install
 npm run dev                   # http://localhost:5173 (proxies /api to :8000)
 ```
 
+### Database scripts and sample data
+
+The API creates its tables automatically on startup. The SQL scripts are there so you can build the database by hand or review the data model:
+
+| File | What it does |
+|---|---|
+| `backend/db/schema.sql` | Creates the enum types, tables, constraints and indexes (PostgreSQL 16) |
+| `backend/db/sample_data.sql` | Loads a demo account with 3 months of transactions and budgets |
+| `backend/app/seed.py` | Same sample data, loaded through the app's models (works on PostgreSQL or SQLite) |
+
+**Demo login:** `demo@budgetbuddy.app` / `Demo1234`. September 2026 is within budget, October 2026 is over the entertainment budget, and November 2026 is over the food budget.
+
+Load the sample data in one of these ways:
+
+```bash
+# Docker stack running:
+docker compose exec backend python -m app.seed
+
+# Local backend (from backend/, with BB_DATABASE_URL set):
+python -m app.seed            # add --reset to recreate the demo account
+
+# Plain SQL:
+psql "postgresql://budget:budget@localhost:5432/budget_buddy" -f backend/db/schema.sql
+psql "postgresql://budget:budget@localhost:5432/budget_buddy" -f backend/db/sample_data.sql
+```
+
+CI loads both SQL files into a fresh PostgreSQL database on every run to make sure they stay valid.
+
 ### Configuration
 
 All backend settings are environment variables with the `BB_` prefix:
@@ -87,7 +115,7 @@ The frontend image takes `API_UPSTREAM`, the URL nginx forwards `/api` requests 
 cd backend
 ruff check .                 # lint + bug + security checks
 ruff format --check .        # formatting
-pytest --cov                 # 64 tests, coverage must be >= 85%
+pytest --cov                 # 68 tests, coverage must be >= 85%
 ```
 
 By default the tests use an in-memory SQLite database. To run them against PostgreSQL the way CI does:
@@ -107,7 +135,7 @@ npm run coverage             # Vitest with a coverage report
 
 The test levels are:
 
-- **Unit:** `backend/tests/test_budget_service.py` covers the budgeting math, Decimal precision and month boundaries. `frontend/src/utils/money.test.js` covers the frontend helpers.
+- **Unit:** `backend/tests/test_budget_service.py` and `test_seed.py` covers the budgeting math, Decimal precision and month boundaries. `frontend/src/utils/money.test.js` covers the frontend helpers.
 - **API / integration:** `test_auth.py`, `test_transactions.py` and `test_budgets_dashboard.py` call the real FastAPI app and database through HTTP.
 - **Component:** the frontend `*.test.jsx` files render React components and simulate a user.
 - **System:** `test_system_workflow.py` walks through register → budget → transactions → dashboard → edit/delete → logout. The CI `docker-smoke-test` job runs the built containers end to end.
