@@ -87,7 +87,7 @@ The frontend image takes `API_UPSTREAM`, the URL nginx forwards `/api` requests 
 cd backend
 ruff check .                 # lint + bug + security checks
 ruff format --check .        # formatting
-pytest --cov                 # 58 tests, coverage must be >= 85%
+pytest --cov                 # 64 tests, coverage must be >= 85%
 ```
 
 By default the tests use an in-memory SQLite database. To run them against PostgreSQL the way CI does:
