@@ -1,4 +1,4 @@
-$ pytest --cov
+$ pytest -v --cov   (BB_TEST_DATABASE_URL -> PostgreSQL 16)
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-8.3.4, pluggy-1.6.0 -- /usr/local/bin/python
 cachedir: .pytest_cache
@@ -6,66 +6,76 @@ rootdir: backend
 configfile: pyproject.toml
 testpaths: tests
 plugins: platformdirs-4.13.5, anyio-4.15.1, cov-6.0.0
-collecting ... collected 58 items
+collecting ... collected 68 items
 
 tests/test_auth.py::test_register_creates_account PASSED                 [  1%]
-tests/test_auth.py::test_password_is_hashed_not_plaintext PASSED         [  3%]
-tests/test_auth.py::test_register_duplicate_email_rejected PASSED        [  5%]
-tests/test_auth.py::test_register_rejects_weak_password PASSED           [  6%]
-tests/test_auth.py::test_register_rejects_password_without_digit PASSED  [  8%]
-tests/test_auth.py::test_register_rejects_invalid_email PASSED           [ 10%]
-tests/test_auth.py::test_login_success_returns_token PASSED              [ 12%]
-tests/test_auth.py::test_login_wrong_password_rejected PASSED            [ 13%]
-tests/test_auth.py::test_login_unknown_user_rejected PASSED              [ 15%]
-tests/test_auth.py::test_me_requires_auth PASSED                         [ 17%]
-tests/test_auth.py::test_me_returns_current_user PASSED                  [ 18%]
-tests/test_auth.py::test_logout_revokes_token PASSED                     [ 20%]
-tests/test_auth.py::test_expired_token_rejected PASSED                   [ 22%]
-tests/test_auth.py::test_tampered_token_rejected PASSED                  [ 24%]
-tests/test_budget_service.py::TestMonthHelpers::test_month_key_pads PASSED [ 25%]
-tests/test_budget_service.py::TestMonthHelpers::test_month_bounds_regular PASSED [ 27%]
-tests/test_budget_service.py::TestMonthHelpers::test_month_bounds_december_rolls_year PASSED [ 29%]
-tests/test_budget_service.py::TestMonthHelpers::test_month_bounds_rejects_bad_month PASSED [ 31%]
-tests/test_budget_service.py::TestSummarizeMonth::test_empty_month_returns_zeros PASSED [ 32%]
-tests/test_budget_service.py::TestSummarizeMonth::test_totals_and_net PASSED [ 34%]
-tests/test_budget_service.py::TestSummarizeMonth::test_decimal_precision_no_float_drift PASSED [ 36%]
-tests/test_budget_service.py::TestSummarizeMonth::test_remaining_budget PASSED [ 37%]
-tests/test_budget_service.py::TestSummarizeMonth::test_over_budget_alert PASSED [ 39%]
-tests/test_budget_service.py::TestSummarizeMonth::test_exactly_on_budget_is_not_over PASSED [ 41%]
-tests/test_budget_service.py::TestSummarizeMonth::test_budget_with_no_spending_is_listed PASSED [ 43%]
-tests/test_budget_service.py::TestSummarizeMonth::test_income_does_not_count_toward_category_spend PASSED [ 44%]
-tests/test_budget_service.py::TestDatabaseUrl::test_normalize[postgres://u:p@h:5432/db-postgresql+psycopg://u:p@h:5432/db] PASSED [ 46%]
-tests/test_budget_service.py::TestDatabaseUrl::test_normalize[postgresql://u:p@h/db-postgresql+psycopg://u:p@h/db] PASSED [ 48%]
-tests/test_budget_service.py::TestDatabaseUrl::test_normalize[postgresql+psycopg://u:p@h/db-postgresql+psycopg://u:p@h/db] PASSED [ 50%]
-tests/test_budget_service.py::TestDatabaseUrl::test_normalize[sqlite:///./x.db-sqlite:///./x.db] PASSED [ 51%]
-tests/test_budgets_dashboard.py::test_set_budget_creates_then_updates PASSED [ 53%]
-tests/test_budgets_dashboard.py::test_budget_rejects_income_category PASSED [ 55%]
-tests/test_budgets_dashboard.py::test_budget_rejects_bad_month_and_amount PASSED [ 56%]
-tests/test_budgets_dashboard.py::test_remove_budget PASSED               [ 58%]
-tests/test_budgets_dashboard.py::test_budgets_are_per_user PASSED        [ 60%]
-tests/test_budgets_dashboard.py::test_dashboard_empty_month_is_zeros PASSED [ 62%]
-tests/test_budgets_dashboard.py::test_dashboard_defaults_to_current_month PASSED [ 63%]
-tests/test_budgets_dashboard.py::test_dashboard_requires_auth PASSED     [ 65%]
-tests/test_system_workflow.py::test_full_budgeting_workflow PASSED       [ 67%]
-tests/test_system_workflow.py::test_health_endpoint PASSED               [ 68%]
-tests/test_transactions.py::test_requires_authentication PASSED          [ 70%]
-tests/test_transactions.py::test_add_and_view_transaction PASSED         [ 72%]
-tests/test_transactions.py::test_add_income_transaction PASSED           [ 74%]
-tests/test_transactions.py::test_add_rejects_invalid_data[overrides0] PASSED [ 75%]
-tests/test_transactions.py::test_add_rejects_invalid_data[overrides1] PASSED [ 77%]
-tests/test_transactions.py::test_add_rejects_invalid_data[overrides2] PASSED [ 79%]
-tests/test_transactions.py::test_add_rejects_invalid_data[overrides3] PASSED [ 81%]
-tests/test_transactions.py::test_add_rejects_invalid_data[overrides4] PASSED [ 82%]
-tests/test_transactions.py::test_add_rejects_invalid_data[overrides5] PASSED [ 84%]
-tests/test_transactions.py::test_income_must_use_income_category PASSED  [ 86%]
-tests/test_transactions.py::test_expense_cannot_use_income_category PASSED [ 87%]
-tests/test_transactions.py::test_filter_by_month PASSED                  [ 89%]
-tests/test_transactions.py::test_filter_rejects_bad_month PASSED         [ 91%]
-tests/test_transactions.py::test_edit_transaction PASSED                 [ 93%]
-tests/test_transactions.py::test_invalid_edit_leaves_transaction_unchanged PASSED [ 94%]
-tests/test_transactions.py::test_delete_transaction PASSED               [ 96%]
-tests/test_transactions.py::test_delete_missing_transaction_404 PASSED   [ 98%]
-tests/test_transactions.py::test_users_cannot_see_or_modify_each_others_transactions PASSED [100%]
+tests/test_auth.py::test_password_is_hashed_not_plaintext PASSED         [  2%]
+tests/test_auth.py::test_register_duplicate_email_rejected PASSED        [  4%]
+tests/test_auth.py::test_register_rejects_weak_password PASSED           [  5%]
+tests/test_auth.py::test_register_rejects_password_without_digit PASSED  [  7%]
+tests/test_auth.py::test_register_rejects_invalid_email PASSED           [  8%]
+tests/test_auth.py::test_login_success_returns_token PASSED              [ 10%]
+tests/test_auth.py::test_login_wrong_password_rejected PASSED            [ 11%]
+tests/test_auth.py::test_login_unknown_user_rejected PASSED              [ 13%]
+tests/test_auth.py::test_me_requires_auth PASSED                         [ 14%]
+tests/test_auth.py::test_me_returns_current_user PASSED                  [ 16%]
+tests/test_auth.py::test_logout_revokes_token PASSED                     [ 17%]
+tests/test_auth.py::test_expired_token_rejected PASSED                   [ 19%]
+tests/test_auth.py::test_tampered_token_rejected PASSED                  [ 20%]
+tests/test_budget_service.py::TestMonthHelpers::test_month_key_pads PASSED [ 22%]
+tests/test_budget_service.py::TestMonthHelpers::test_month_bounds_regular PASSED [ 23%]
+tests/test_budget_service.py::TestMonthHelpers::test_month_bounds_december_rolls_year PASSED [ 25%]
+tests/test_budget_service.py::TestMonthHelpers::test_month_bounds_rejects_bad_month PASSED [ 26%]
+tests/test_budget_service.py::TestSummarizeMonth::test_empty_month_returns_zeros PASSED [ 27%]
+tests/test_budget_service.py::TestSummarizeMonth::test_totals_and_net PASSED [ 29%]
+tests/test_budget_service.py::TestSummarizeMonth::test_decimal_precision_no_float_drift PASSED [ 30%]
+tests/test_budget_service.py::TestSummarizeMonth::test_remaining_budget PASSED [ 32%]
+tests/test_budget_service.py::TestSummarizeMonth::test_over_budget_alert PASSED [ 33%]
+tests/test_budget_service.py::TestSummarizeMonth::test_exactly_on_budget_is_not_over PASSED [ 35%]
+tests/test_budget_service.py::TestSummarizeMonth::test_budget_with_no_spending_is_listed PASSED [ 36%]
+tests/test_budget_service.py::TestSummarizeMonth::test_income_does_not_count_toward_category_spend PASSED [ 38%]
+tests/test_budget_service.py::TestDatabaseUrl::test_normalize[postgres://u:p@h:5432/db-postgresql+psycopg://u:p@h:5432/db] PASSED [ 39%]
+tests/test_budget_service.py::TestDatabaseUrl::test_normalize[postgresql://u:p@h/db-postgresql+psycopg://u:p@h/db] PASSED [ 41%]
+tests/test_budget_service.py::TestDatabaseUrl::test_normalize[postgresql+psycopg://u:p@h/db-postgresql+psycopg://u:p@h/db] PASSED [ 42%]
+tests/test_budget_service.py::TestDatabaseUrl::test_normalize[sqlite:///./x.db-sqlite:///./x.db] PASSED [ 44%]
+tests/test_budgets_dashboard.py::test_set_budget_creates_then_updates PASSED [ 45%]
+tests/test_budgets_dashboard.py::test_budget_rejects_income_category PASSED [ 47%]
+tests/test_budgets_dashboard.py::test_budget_rejects_bad_month_and_amount PASSED [ 48%]
+tests/test_budgets_dashboard.py::test_remove_budget PASSED               [ 50%]
+tests/test_budgets_dashboard.py::test_budgets_are_per_user PASSED        [ 51%]
+tests/test_budgets_dashboard.py::test_dashboard_empty_month_is_zeros PASSED [ 52%]
+tests/test_budgets_dashboard.py::test_dashboard_defaults_to_current_month PASSED [ 54%]
+tests/test_budgets_dashboard.py::test_dashboard_requires_auth PASSED     [ 55%]
+tests/test_seed.py::test_seed_loads_demo_account PASSED                  [ 57%]
+tests/test_seed.py::test_seed_is_idempotent PASSED                       [ 58%]
+tests/test_seed.py::test_seed_reset_restores_original_data PASSED        [ 60%]
+tests/test_seed.py::test_demo_account_works_through_the_api PASSED       [ 61%]
+tests/test_system_workflow.py::test_full_budgeting_workflow PASSED       [ 63%]
+tests/test_system_workflow.py::test_health_endpoint PASSED               [ 64%]
+tests/test_transactions.py::test_requires_authentication PASSED          [ 66%]
+tests/test_transactions.py::test_add_and_view_transaction PASSED         [ 67%]
+tests/test_transactions.py::test_add_income_transaction PASSED           [ 69%]
+tests/test_transactions.py::test_add_rejects_invalid_data[overrides0] PASSED [ 70%]
+tests/test_transactions.py::test_add_rejects_invalid_data[overrides1] PASSED [ 72%]
+tests/test_transactions.py::test_add_rejects_invalid_data[overrides2] PASSED [ 73%]
+tests/test_transactions.py::test_add_rejects_invalid_data[overrides3] PASSED [ 75%]
+tests/test_transactions.py::test_add_rejects_invalid_data[overrides4] PASSED [ 76%]
+tests/test_transactions.py::test_add_rejects_invalid_data[overrides5] PASSED [ 77%]
+tests/test_transactions.py::test_income_must_use_income_category PASSED  [ 79%]
+tests/test_transactions.py::test_expense_cannot_use_income_category PASSED [ 80%]
+tests/test_transactions.py::test_filter_by_month PASSED                  [ 82%]
+tests/test_transactions.py::test_filter_rejects_bad_month PASSED         [ 83%]
+tests/test_transactions.py::test_edit_transaction PASSED                 [ 85%]
+tests/test_transactions.py::test_invalid_edit_leaves_transaction_unchanged PASSED [ 86%]
+tests/test_transactions.py::test_delete_transaction PASSED               [ 88%]
+tests/test_transactions.py::test_delete_missing_transaction_404 PASSED   [ 89%]
+tests/test_transactions.py::test_users_cannot_see_or_modify_each_others_transactions PASSED [ 91%]
+tests/test_transactions.py::test_duplicate_is_flagged_with_existing_transaction PASSED [ 92%]
+tests/test_transactions.py::test_duplicate_can_be_added_anyway PASSED    [ 94%]
+tests/test_transactions.py::test_different_date_amount_or_category_is_not_a_duplicate[overrides0] PASSED [ 95%]
+tests/test_transactions.py::test_different_date_amount_or_category_is_not_a_duplicate[overrides1] PASSED [ 97%]
+tests/test_transactions.py::test_different_date_amount_or_category_is_not_a_duplicate[overrides2] PASSED [ 98%]
+tests/test_transactions.py::test_other_users_transaction_is_not_a_duplicate PASSED [100%]
 
 ---------- coverage: platform linux, python 3.13.18-final-0 ----------
 Name                          Stmts   Miss Branch BrPart  Cover   Missing
@@ -80,14 +90,16 @@ app/routers/__init__.py           0      0      0      0   100%
 app/routers/auth.py              32      0      4      0   100%
 app/routers/budgets.py           31      0      6      0   100%
 app/routers/dashboard.py         16      0      0      0   100%
-app/routers/transactions.py      53      0     10      0   100%
+app/routers/transactions.py      60      0     14      0   100%
+app/sample_data.py                9      0      0      0   100%
 app/schemas.py                   69      0      2      0   100%
 app/security.py                  22      2      0      0    91%   19-20
+app/seed.py                      31      8      6      1    76%   44-51, 58
 app/services/__init__.py          0      0      0      0   100%
 app/services/budget.py           48      0     12      0   100%
 -------------------------------------------------------------------------
-TOTAL                           413      9     44      1    98%
+TOTAL                           460     17     54      2    96%
 
-Required test coverage of 85.0% reached. Total coverage: 97.81%
+Required test coverage of 85.0% reached. Total coverage: 96.30%
 
-============================= 58 passed in 26.43s ==============================
+============================= 68 passed in 38.93s ==============================
